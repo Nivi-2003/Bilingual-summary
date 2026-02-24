@@ -1,0 +1,70 @@
+{
+  "stage": "embedding_alignment",
+  "model_config": {
+    "d_model": 768,
+    "num_heads": 8,
+    "lambda_adv": 0.1
+  },
+  "training_results": [
+    {
+      "epoch": 1,
+      "total_loss": 30.96240488688151,
+      "alignment_loss": 30.823440074920654,
+      "adversarial_loss": 1.3896478513876598
+    },
+    {
+      "epoch": 2,
+      "total_loss": 30.905748049418133,
+      "alignment_loss": 30.766430219014484,
+      "adversarial_loss": 1.393176019191742
+    },
+    {
+      "epoch": 3,
+      "total_loss": 30.87893581390381,
+      "alignment_loss": 30.73940372467041,
+      "adversarial_loss": 1.3953210314114888
+    },
+    {
+      "epoch": 4,
+      "total_loss": 30.890718460083008,
+      "alignment_loss": 30.750335057576496,
+      "adversarial_loss": 1.4038339058558147
+    },
+    {
+      "epoch": 5,
+      "total_loss": 30.9104216893514,
+      "alignment_loss": 30.77057917912801,
+      "adversarial_loss": 1.3984235028425853
+    },
+    {
+      "epoch": 6,
+      "total_loss": 30.780819257100422,
+      "alignment_loss": 30.640408039093018,
+      "adversarial_loss": 1.4041123886903126
+    },
+    {
+      "epoch": 7,
+      "total_loss": 30.85707934697469,
+      "alignment_loss": 30.717776616414387,
+      "adversarial_loss": 1.393027553955714
+    },
+    {
+      "epoch": 8,
+      "total_loss": 30.878431797027588,
+      "alignment_loss": 30.739182313283283,
+      "adversarial_loss": 1.3924949765205383
+    },
+    {
+      "epoch": 9,
+      "total_loss": 30.865750312805176,
+      "alignment_loss": 30.72747739156087,
+      "adversarial_loss": 1.3827300071716309
+    },
+    {
+      "epoch": 10,
+      "total_loss": 30.88959725697835,
+      "alignment_loss": 30.75054136912028,
+      "adversarial_loss": 1.3905549546082814
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║     CROSS-LINGUAL TRANSFER LEARNING - COMMAND REFERENCE              ║
+║     Model: LLaMA2 | Task: English → Tamil Summarization             ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ SETUP (One-time)                                                    │
+└─────────────────────────────────────────────────────────────────────┘
+
+1. Install Ollama:
+   → Download from https://ollama.ai
+
+2. Start Ollama:
+   → ollama serve
+
+3. Pull LLaMA2:
+   → ollama pull llama2
+
+4. Install Python packages:
+   → pip install requests tqdm
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ RUN OPTIONS                                                         │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─ OPTION 1: Complete Pipeline (Recommended) ─────────────────────────┐
+│                                                                      │
+│   python run_pipeline.py                                            │
+│                                                                      │
+│   ✓ Checks dependencies                                             │
+│   ✓ Tests setup                                                     │
+│   ✓ Runs Stage 1 (English)                                          │
+│   ✓ Runs Stage 2 (Tamil)                                            │
+│   ✓ Shows results                                                   │
+└──────────────────────────────────────────────────────────────────────┘
+
+┌─ OPTION 2: Step by Step ────────────────────────────────────────────┐
+│                                                                      │
+│   Step 1: Test setup                                                │
+│   → python test_setup.py                                            │
+│                                                                      │
+│   Step 2: Run transfer                                              │
+│   → python run_cross_lingual.py                                     │
+└──────────────────────────────────────────────────────────────────────┘
+
+┌─ OPTION 3: Quick Test ──────────────────────────────────────────────┐
+│                                                                      │
+│   python test_setup.py                                              │
+└──────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ OUTPUT FILES                                                        │
+└─────────────────────────────────────────────────────────────────────┘
+
+  stage1_english_results.json  → English pre-training results
+  stage2_tamil_results.json    → Tamil summaries (FINAL OUTPUT)
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ TROUBLESHOOTING                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+  Problem: "Ollama not running"
+  → Solution: ollama serve
+
+  Problem: "Model not found"
+  → Solution: ollama pull llama2
+
+  Problem: "Connection timeout"
+  → Solution: Check http://localhost:11434/api/tags
+
+  Problem: "Out of memory"
+  → Solution: Close other apps or use smaller model
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ VERIFICATION                                                        │
+└─────────────────────────────────────────────────────────────────────┘
+
+  Check if Ollama is running:
+  → curl http://localhost:11434/api/tags
+
+  View results:
+  → type stage2_tamil_results.json
+
+  Count successful summaries:
+  → python -c "import json; d=json.load(open('stage2_tamil_results.json')); print(f'{sum(1 for x in d if \"generated_summary\" in x)}/{len(d)}')"
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ DOCUMENTATION                                                       │
+└─────────────────────────────────────────────────────────────────────┘
+
+  QUICKSTART.md              → Quick reference guide
+  README_CROSS_LINGUAL.md    → Detailed documentation
+  IMPLEMENTATION_SUMMARY.md  → Technical details
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ KEY FILES                                                           │
+└─────────────────────────────────────────────────────────────────────┘
+
+  run_cross_lingual.py  → Main implementation
+  test_setup.py         → Setup verification
+  run_pipeline.py       → Complete pipeline
+  requirements.txt      → Dependencies
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ EXPECTED RUNTIME                                                    │
+└─────────────────────────────────────────────────────────────────────┘
+
+  Stage 1 (English):  ~5-10 minutes
+  Stage 2 (Tamil):    ~10-20 minutes
+  Total:              ~15-30 minutes
+
+╔══════════════════════════════════════════════════════════════════════╗
+║ QUICK START: python run_pipeline.py                                 ║
+╚══════════════════════════════════════════════════════════════════════╝
